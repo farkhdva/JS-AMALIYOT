@@ -1,23 +1,21 @@
-import logo from './logo.svg';
 import './App.css';
+import { useState } from 'react';
+import Navbar from './components/Navbar'
+import Card from './components/Card'
+import Modal from './components/Modal'
+import Footer from './components/Footer'
 
 function App() {
+  const [modal, setModal] = useState(false)
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Navbar/>
+      <main>
+        <Card/>
+      </main>
+      {modal && <Modal setModal={setModal}/>}
+      <Footer/>
+      <button onClick={()=>setModal(true)} className='cu_btn'>Create User</button>
     </div>
   );
 }
